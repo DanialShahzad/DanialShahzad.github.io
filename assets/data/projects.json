@@ -1,5 +1,179 @@
 [
 
+  {
+    "id": "flipbeat",
+    "title": "Flip Beat: Ragdoll Gun Shooter",
+    "category": "Mobile Game (Ragdoll Physics Shooter)",
+    "client": "FourM Inc.",
+    "platforms": "Android & iOS",
+    "url": "https://play.google.com/store/apps/details?id=jp.fourm.flipbeat",
+    "urlLabel": "View on Google Play",
+    "description": "A one-tap ragdoll shooter where every shot flips the gun through the air and sends ragdoll characters flying. Players chain bouncing shots to knock down targets, break obstacles and beat boss levels, with physics-driven reactions that make every hit feel different. Published by FourM Inc. with 5M+ downloads on Google Play. I worked on the game and delivered both the Android build and the iOS build, handling the Xcode build and App Store Connect side of the release.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/flip_beat.jpg" },
+    { "type": "youtube", "id": "DR-oE8zeSZQ" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Flip Beat/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Flip Beat/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Flip Beat/shot_3.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Flip Beat/shot_4.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Flip Beat/shot_5.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Flip Beat/shot_6.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Flip Beat/shot_7.jpg" }
+  ]
+  },
+
+  {
+    "id": "crazyfools",
+    "title": "Crazy Fools Shootout",
+    "category": "3D Mobile Game (Cannon Arcade Shooter)",
+    "client": "Trendy Buy (Private) Limited",
+    "platforms": "Android & iOS",
+    "url": "https://play.google.com/store/apps/details?id=com.action.cannon.fury",
+    "urlLabel": "View on Google Play",
+    "description": "A 3D arcade shooter where the player controls a cannon and blasts waves of wacky, colourful characters before they reach them. Levels move through different themed environments, from office spaces to candy worlds, with physics-based knockbacks and cannon upgrades between rounds. 100K+ downloads on Google Play. I worked on the game and delivered both the Android and iOS versions, including building and shipping the iOS release through Xcode and App Store Connect.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/crazy_fools.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Crazy Fools Shootout/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Crazy Fools Shootout/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Crazy Fools Shootout/shot_3.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Crazy Fools Shootout/shot_4.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Crazy Fools Shootout/shot_5.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Crazy Fools Shootout/shot_6.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Crazy Fools Shootout/shot_7.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Crazy Fools Shootout/shot_8.jpg" }
+  ]
+  },
+
+  {
+    "id": "annoyingfools",
+    "title": "Annoying Fools: Sniper Shoot",
+    "category": "3D Mobile Game (Casual Sniper)",
+    "client": "1der Sports",
+    "platforms": "Android & iOS",
+    "url": "https://play.google.com/store/apps/details?id=com.action.sniper.fury.fun",
+    "urlLabel": "View on Google Play",
+    "description": "A casual 3D sniper game built around short, quick levels: scope in, line up the shot and take out the fools causing trouble in each scene. Simple aiming controls, a zoomed scope view and satisfying hit reactions keep every level fast and fun. 50K+ downloads on Google Play. I worked on the game and shipped it on both Android and iOS, handling the Xcode build and App Store Connect release for the iOS version.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/annoying_fools.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Annoying Fools Sniper/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Annoying Fools Sniper/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Annoying Fools Sniper/shot_3.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Annoying Fools Sniper/shot_4.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Annoying Fools Sniper/shot_5.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Annoying Fools Sniper/shot_6.jpg" }
+  ]
+  },
+
+  {
+    "id": "basketballhoop",
+    "title": "Basketball Hoop: Ideal Shot",
+    "category": "Mobile Game (Physics Sports Puzzle)",
+    "client": "1der Sports",
+    "platforms": "Android & iOS",
+    "url": "https://play.google.com/store/apps/details?id=com.action.one.shot.flick.basketball",
+    "urlLabel": "View on Google Play",
+    "description": "A basketball shooting game where each level is a new shot puzzle: find the right angle, aim the throw and land the ball in the hoop. The mechanics are easy to pick up but the level layouts get trickier as you progress, rewarding better aim and creative bank shots. 10K+ downloads on Google Play. I worked on the game and delivered it on both Android and iOS, including the Xcode build and App Store Connect release.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/basketball_hoop.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Basketball Hoop Ideal Shot/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Basketball Hoop Ideal Shot/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Basketball Hoop Ideal Shot/shot_3.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Basketball Hoop Ideal Shot/shot_4.jpg" }
+  ]
+  },
+
+  {
+    "id": "placeitsmart",
+    "title": "Place It Smart",
+    "category": "Mobile Game (Situation Puzzle)",
+    "client": "Trendy Buy (Private) Limited",
+    "platforms": "Android",
+    "url": "https://play.google.com/store/apps/details?id=com.tb.right.place.brain.games",
+    "urlLabel": "View on Google Play",
+    "description": "A situation-based brain puzzle: every scene has something out of place, and the player drags the missing object to where it makes the most sense. Each level is a small illustrated story (a kitchen, a hospital, a royal court, a pirate ship), some with obvious answers and some that need a second look. Built around simple drag-and-place controls and quick, satisfying levels.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/place_it_smart.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Place It Smart/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Place It Smart/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Place It Smart/shot_3.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Place It Smart/shot_4.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Place It Smart/shot_5.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Place It Smart/shot_6.jpg" }
+  ]
+  },
+
+  {
+    "id": "snailloop",
+    "title": "Snail Loop: Ring Puzzle",
+    "category": "Mobile Game (Rotation Puzzle)",
+    "client": "World Sports Arena",
+    "platforms": "Android",
+    "url": "https://play.google.com/store/apps/details?id=com.action.snail.ring.rotate",
+    "urlLabel": "View on Google Play",
+    "description": "A relaxing puzzle game where the player rotates colourful rings to find the right openings and untangle the snails linked between them. Every level is a new arrangement of connected rings, so players have to work out the correct order of moves before the snails can escape.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/snail_loop.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Snail Loop/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Snail Loop/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Snail Loop/shot_3.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Snail Loop/shot_4.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Snail Loop/shot_5.jpg" }
+  ]
+  },
+
+  {
+    "id": "dumplingsort",
+    "title": "Dumpling Sort: Mystery Mix",
+    "category": "Mobile Game (Sorting Puzzle)",
+    "client": "1der Sports",
+    "platforms": "Android",
+    "url": "https://play.google.com/store/apps/details?id=com.action.dumpling.sort",
+    "urlLabel": "View on Google Play",
+    "description": "A colourful sorting puzzle starring cute jelly dumplings. Each dumpling can only move in the direction it points, so players have to plan the order of their moves to clear the board and group matching colours together. Levels come in themed shapes such as hearts, stars and dumpling baskets, with locked pieces and new twists as the game goes on.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/dumpling_sort.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Dumpling Sort/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Dumpling Sort/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Dumpling Sort/shot_3.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Dumpling Sort/shot_4.jpg" }
+  ]
+  },
+
+  {
+    "id": "wackyhunter",
+    "title": "Wacky Hunter: Draw & Strike",
+    "category": "3D Mobile Game (Draw-to-Move Action)",
+    "client": "1der Sports",
+    "platforms": "Android",
+    "url": "https://play.google.com/store/apps/details?id=com.action.draw.hunter.assassin",
+    "urlLabel": "View on Google Play",
+    "description": "An action puzzle game where the player draws a path with their finger and the hunter follows it through the level. The goal is to sneak up on enemies, strike them down and avoid obstacles and line of sight along the way, so every level is about planning the safest and smartest route.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/wacky_hunter.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Wacky Hunter/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Wacky Hunter/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Wacky Hunter/shot_3.jpg" }
+  ]
+  },
+
+  {
+    "id": "cannonpopshot",
+    "title": "Cannon Pop Shot",
+    "category": "3D Mobile Game (Physics Destruction)",
+    "client": "World Sports Arena",
+    "platforms": "Android",
+    "url": "https://play.google.com/store/apps/details?id=com.action.canon.smash.game",
+    "urlLabel": "View on Google Play",
+    "description": "A physics destruction game where the player fires a cannon at towers of bottles, jars, balls and other objects. Each level has a new setup to knock down, so players need to find the right angle and time their shots to bring everything crashing down with as few shots as possible.",
+    "slides": [
+    { "type": "image", "src": "assets/img/portfolio/cannon_pop_shot.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Cannon Pop Shot/shot_1.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Cannon Pop Shot/shot_2.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Cannon Pop Shot/shot_3.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Cannon Pop Shot/shot_4.jpg" },
+    { "type": "image", "src": "assets/img/portfolio/portfolio_details/Cannon Pop Shot/shot_5.jpg" }
+  ]
+  },
 
   {
     "id": "boxrush",

@@ -33,10 +33,14 @@ async function loadProject() {
     document.getElementById("project-title").textContent = project.title;
     document.getElementById("project-category").textContent = project.category;
     document.getElementById("project-client").textContent = project.client;
-    document.getElementById("project-date").textContent = project.date;
+    document.getElementById("project-date").textContent = project.date || "";
+    document.getElementById("project-date-row").style.display = project.date ? "" : "none";
+
+    document.getElementById("project-platforms").textContent = project.platforms || "";
+    document.getElementById("project-platforms-row").style.display = project.platforms ? "" : "none";
 
     const projectUrl = document.getElementById("project-url");
-    projectUrl.textContent = project.url;
+    projectUrl.textContent = project.urlLabel || project.url;
     projectUrl.href = project.url;
 
     document.getElementById("project-description").textContent = project.description;
@@ -57,6 +61,13 @@ async function loadProject() {
         <source src="${slideData.src}" type="video/mp4">
         Your browser does not support the video tag.
       </video>`;
+      } else if (slideData.type === "youtube") {
+        const embedUrl = `https://www.youtube-nocookie.com/embed/${slideData.id}?rel=0`;
+        slide.innerHTML = `
+      <iframe class="project-youtube" src="${embedUrl}" data-src="${embedUrl}"
+        title="${project.title} trailer" loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowfullscreen></iframe>`;
       }
 
       imagesContainer.appendChild(slide);
@@ -128,9 +139,22 @@ async function loadProject() {
         }
       });
 
-      //Restart autoplay after swipe
+      // Stop any YouTube trailer that is no longer on screen (reloading the iframe stops playback)
+      const activeSlide = window.projectSwiper.slides[window.projectSwiper.activeIndex];
+      const previousSlide = window.projectSwiper.slides[window.projectSwiper.previousIndex];
+      if (previousSlide && previousSlide !== activeSlide) {
+        previousSlide.querySelectorAll(".project-youtube").forEach(frame => {
+          frame.src = frame.dataset.src;
+        });
+      }
+
+      // Pause autoplay on a trailer slide so the video can be watched; otherwise restart it
       if (window.projectSwiper.autoplay) {
-        window.projectSwiper.autoplay.start();
+        if (activeSlide && activeSlide.querySelector(".project-youtube")) {
+          window.projectSwiper.autoplay.stop();
+        } else {
+          window.projectSwiper.autoplay.start();
+        }
       }
     });
 

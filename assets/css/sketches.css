@@ -1,0 +1,261 @@
+/*==============================================================
+  Sketchbook page (sketches.html)
+  Uses the colours and fonts from game-theme.css.
+==============================================================*/
+
+.sk-page {
+  min-height: 100vh;
+}
+
+/* Top bar */
+.sk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 14px 0;
+  background: rgba(0, 0, 0, 0.82);
+  border-bottom: 1px solid var(--neon-dim);
+  backdrop-filter: blur(6px);
+}
+
+.sk-logo,
+.sk-logo:hover {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 14px rgba(var(--neon-rgb), 0.45);
+}
+
+.sk-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.sk-nav a {
+  position: relative;
+  padding: 4px 0;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sk-nav a:hover,
+.sk-nav a.active {
+  color: var(--neon-hi);
+  text-shadow: 0 0 10px rgba(var(--neon-rgb), 0.6);
+}
+
+.sk-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+}
+
+/* Main panel (same HUD frame as the home page sections) */
+.sk-main {
+  padding: 40px 0 60px;
+}
+
+.sk-panel {
+  padding: 30px;
+  background:
+    linear-gradient(var(--neon), var(--neon)) top left / 26px 2px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) top left / 2px 26px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) top right / 26px 2px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) top right / 2px 26px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) bottom left / 26px 2px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) bottom left / 2px 26px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) bottom right / 26px 2px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) bottom right / 2px 26px no-repeat,
+    var(--panel);
+  outline: 1px solid rgba(var(--neon-rgb), 0.14);
+  outline-offset: -1px;
+  animation: panel-on 0.45s ease-out both;
+}
+
+.sk-panel .section-title p {
+  animation: glitch-in 0.7s steps(1, end) both;
+}
+
+.sk-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 30px;
+  margin-bottom: 26px;
+}
+
+.sk-intro p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--text-dim);
+}
+
+.sk-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(var(--gold-rgb), 0.5);
+  background: rgba(var(--gold-rgb), 0.08);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* Masonry grid */
+.sk-grid {
+  columns: 3 280px;
+  column-gap: 18px;
+}
+
+.sk-item {
+  position: relative;
+  display: block;
+  margin-bottom: 18px;
+  break-inside: avoid;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sk-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.sk-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--neon);
+  box-shadow: 0 0 0 1px var(--neon), 0 10px 30px rgba(var(--neon-rgb), 0.25);
+}
+
+.sk-item:hover img {
+  transform: scale(1.04);
+  filter: brightness(0.85);
+}
+
+.sk-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 14px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  color: #fff;
+}
+
+.sk-caption b {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sk-caption i {
+  font-size: 20px;
+  color: var(--neon);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: 0.25s;
+}
+
+.sk-item:hover .sk-caption i {
+  opacity: 1;
+  transform: none;
+}
+
+/* Footer link */
+.sk-footer {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.sk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--neon);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+.sk-back:hover {
+  color: #000;
+  background: var(--neon-hi);
+}
+
+/* Lightbox title in the theme font */
+.glightbox-clean .gslide-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .sk-topbar .container {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sk-logo,
+  .sk-logo:hover {
+    font-size: 20px;
+  }
+  .sk-nav {
+    justify-content: center;
+    gap: 4px 16px;
+  }
+  .sk-nav a {
+    font-size: 15px;
+  }
+  .sk-panel {
+    padding: 20px 16px;
+  }
+  .sk-grid {
+    columns: 2 150px;
+    column-gap: 12px;
+  }
+  .sk-item {
+    margin-bottom: 12px;
+  }
+  .sk-caption b {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-panel,
+  .sk-panel .section-title p {
+    animation: none;
+  }
+}

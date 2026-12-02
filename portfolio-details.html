@@ -15,7 +15,7 @@
 
   <!-- Google Fonts -->
   <link
-    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i|Orbitron:600,700,800|Rajdhani:500,600,700"
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
@@ -28,6 +28,8 @@
 
   <!-- Template Main CSS File -->
   <link href="assets/css/style.css" rel="stylesheet">
+  <!-- Game developer theme (remove this line to get the original look back) -->
+  <link href="assets/css/game-theme.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Personal
@@ -42,6 +44,13 @@
     height: 500px;
     object-fit: contain;
 background: #000; /* optional: fill empty space */
+    border-radius: 8px;
+  }
+  #project-images iframe {
+    width: 100%;
+    height: 500px;
+    border: 0;
+    background: #000;
     border-radius: 8px;
   }
 </style>
@@ -81,7 +90,8 @@ background: #000; /* optional: fill empty space */
             <ul>
               <li><strong>Category</strong>: <span id="project-category"></span></li>
               <li><strong>Client</strong>: <span id="project-client"></span></li>
-              <li><strong>Project date</strong>: <span id="project-date"></span></li>
+              <li id="project-platforms-row" style="display: none;"><strong>Platforms</strong>: <span id="project-platforms"></span></li>
+              <li id="project-date-row"><strong>Project date</strong>: <span id="project-date"></span></li>
               <li><strong>Project URL</strong>: <a href="#" id="project-url" target="_blank"></a></li>
             </ul>
 
@@ -96,12 +106,6 @@ background: #000; /* optional: fill empty space */
     </div><!-- End Portfolio Details -->
   </main><!-- End #main -->
 
-  <div class="credits">
-    <!-- All the links in the footer should remain intact. -->
-    <!-- You can delete the links only if you purchased the pro version. -->
-    <!-- Licensing information: https://bootstrapmade.com/license/ -->
-    <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/personal-free-resume-bootstrap-template/ -->
-  </div>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>

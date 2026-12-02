@@ -1,0 +1,1130 @@
+/*==============================================================
+  Game Developer theme
+  Loaded after style.css. Delete the <link> to this file to go
+  back to the original look; no other file depends on it.
+==============================================================*/
+
+/*--------------------------------------------------------------
+  Colour themes
+  Default = Cyber Cyan (cyan with a hot-pink accent).
+  The other themes below only apply if data-theme is set on
+  <html>. The palette button that did this is switched off in
+  game-theme.js; to lock a different theme, copy its values here.
+--------------------------------------------------------------*/
+:root {
+  --neon: #22d3ee;
+  --neon-hi: #7cf0ff;
+  --neon-rgb: 34, 211, 238;
+  --neon-deep: #0e7490;
+  --gold: #ff4fd8;
+  --gold-rgb: 255, 79, 216;
+  --panel: rgba(4, 8, 14, 0.92);
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g stroke='%2322d3ee' stroke-width='2' fill='none'><line x1='14' y1='2' x2='14' y2='10'/><line x1='14' y1='18' x2='14' y2='26'/><line x1='2' y1='14' x2='10' y2='14'/><line x1='18' y1='14' x2='26' y2='14'/></g><circle cx='14' cy='14' r='1.6' fill='%2322d3ee'/></svg>") 14 14, crosshair;
+
+  --neon-dim: rgba(var(--neon-rgb), 0.35);
+  --neon-faint: rgba(var(--neon-rgb), 0.08);
+  --panel-2: rgba(255, 255, 255, 0.04);
+  --text-dim: rgba(255, 255, 255, 0.72);
+  --font-display: "Orbitron", "Poppins", sans-serif;
+  --font-ui: "Rajdhani", "Poppins", sans-serif;
+  --cut: 14px;
+}
+
+/* Toxic Green: green with a gold accent (the previous default) */
+html[data-theme="green"] {
+  --neon: #18d26e;
+  --neon-hi: #4cff9a;
+  --neon-rgb: 24, 210, 110;
+  --neon-deep: #0e7a41;
+  --gold: #ffd23f;
+  --gold-rgb: 255, 210, 63;
+  --panel: rgba(5, 10, 8, 0.92);
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g stroke='%2318d26e' stroke-width='2' fill='none'><line x1='14' y1='2' x2='14' y2='10'/><line x1='14' y1='18' x2='14' y2='26'/><line x1='2' y1='14' x2='10' y2='14'/><line x1='18' y1='14' x2='26' y2='14'/></g><circle cx='14' cy='14' r='1.6' fill='%2318d26e'/></svg>") 14 14, crosshair;
+}
+
+/* Crimson Strike: red with a warm gold accent */
+html[data-theme="crimson"] {
+  --neon: #ff4655;
+  --neon-hi: #ff7a85;
+  --neon-rgb: 255, 70, 85;
+  --neon-deep: #9b1c28;
+  --gold: #ffc94a;
+  --gold-rgb: 255, 201, 74;
+  --panel: rgba(12, 5, 7, 0.92);
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g stroke='%23ff4655' stroke-width='2' fill='none'><line x1='14' y1='2' x2='14' y2='10'/><line x1='14' y1='18' x2='14' y2='26'/><line x1='2' y1='14' x2='10' y2='14'/><line x1='18' y1='14' x2='26' y2='14'/></g><circle cx='14' cy='14' r='1.6' fill='%23ff4655'/></svg>") 14 14, crosshair;
+}
+
+/* Arcade Purple: violet with an amber accent */
+html[data-theme="purple"] {
+  --neon: #a855f7;
+  --neon-hi: #c99bff;
+  --neon-rgb: 168, 85, 247;
+  --neon-deep: #6b21a8;
+  --gold: #fbbf24;
+  --gold-rgb: 251, 191, 36;
+  --panel: rgba(9, 5, 14, 0.92);
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g stroke='%23a855f7' stroke-width='2' fill='none'><line x1='14' y1='2' x2='14' y2='10'/><line x1='14' y1='18' x2='14' y2='26'/><line x1='2' y1='14' x2='10' y2='14'/><line x1='18' y1='14' x2='26' y2='14'/></g><circle cx='14' cy='14' r='1.6' fill='%23a855f7'/></svg>") 14 14, crosshair;
+}
+
+/*--------------------------------------------------------------
+  Global: crosshair cursor, scanlines, fonts
+--------------------------------------------------------------*/
+body {
+  cursor: var(--cursor);
+}
+
+a {
+  color: var(--neon);
+}
+
+a:hover {
+  color: var(--neon-hi);
+}
+
+#header .social-links a:hover {
+  background: var(--neon);
+}
+
+#role-typer {
+  color: var(--gold) !important;
+}
+
+a, button, [role="button"], #portfolio-flters li, .swiper-pagination-bullet {
+  cursor: pointer;
+}
+
+/* Page background: dark terrain texture (replaces the template's wp11673899.png) */
+body::before {
+  background: #000 url("../img/bg-dark-terrain.webp") center center / cover no-repeat;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-ui);
+  letter-spacing: 0.5px;
+}
+
+::selection {
+  background: var(--neon);
+  color: #000;
+}
+
+/*--------------------------------------------------------------
+  Hero (header)
+--------------------------------------------------------------*/
+#header .hud-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--neon);
+  background: var(--neon-faint);
+  border: 1px solid var(--neon-dim);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+#header .hud-tag .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  animation: hud-blink 1.2s steps(2, start) infinite;
+}
+
+#header h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 56px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+#header h1 a,
+#header h1 a:hover {
+  color: #fff;
+  text-shadow: 0 0 18px rgba(var(--neon-rgb), 0.45), 3px 3px 0 rgba(var(--neon-rgb), 0.35);
+}
+
+#header h2 {
+  font-family: var(--font-ui);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+#header .hud-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+  max-width: 1000px;
+}
+
+#header .hud-stats .stat {
+  min-width: 150px;
+  padding: 10px 16px 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid var(--neon);
+  font-family: var(--font-ui);
+  line-height: 1.15;
+}
+
+#header .hud-stats .stat small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+#header .hud-stats .stat b {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+#header .press-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 12px 28px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--neon);
+  border: 0;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  box-shadow: 0 0 24px rgba(var(--neon-rgb), 0.5);
+}
+
+#header .press-start:hover {
+  background: var(--neon-hi);
+  color: #000;
+}
+
+#header .press-start .arrow {
+  animation: hud-blink 1s steps(2, start) infinite;
+}
+
+/* Hero extras disappear once a section is open and the header becomes a top bar */
+#header.header-top .hud-tag,
+#header.header-top .hud-stats,
+#header.header-top .press-start {
+  display: none;
+}
+
+#header.header-top h1 {
+  font-size: 30px;
+}
+
+#header .social-links a {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+/*--------------------------------------------------------------
+  Navigation: game-menu style
+--------------------------------------------------------------*/
+.navbar a,
+.navbar a:focus {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.navbar a:before {
+  height: 3px;
+  background-color: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+}
+
+.navbar .active,
+.navbar li:hover > a {
+  color: var(--neon-hi);
+  text-shadow: 0 0 10px rgba(var(--neon-rgb), 0.6);
+}
+
+.navbar-mobile ul {
+  background: var(--panel);
+  border: 1px solid var(--neon-dim);
+}
+
+/*--------------------------------------------------------------
+  Section panels: HUD frame with corner brackets
+--------------------------------------------------------------*/
+section .container {
+  position: relative;
+  background:
+    linear-gradient(var(--neon), var(--neon)) top left / 26px 2px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) top left / 2px 26px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) top right / 26px 2px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) top right / 2px 26px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) bottom left / 26px 2px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) bottom left / 2px 26px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) bottom right / 26px 2px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) bottom right / 2px 26px no-repeat,
+    var(--panel);
+  outline: 1px solid rgba(var(--neon-rgb), 0.14);
+  outline-offset: -1px;
+}
+
+.section-title h2 {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--neon);
+}
+
+.section-title h2::before {
+  content: "// ";
+  color: var(--text-dim);
+}
+
+.section-title h2::after {
+  background: linear-gradient(90deg, var(--neon), transparent);
+}
+
+.section-title p {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/*--------------------------------------------------------------
+  About: player card
+--------------------------------------------------------------*/
+.about-me .content h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--neon);
+}
+
+.about-me .content ul i {
+  color: var(--neon);
+}
+
+.about-me .content ul strong {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/*--------------------------------------------------------------
+  Achievements (counts)
+--------------------------------------------------------------*/
+.counts {
+  padding: 50px 0 30px;
+}
+
+.counts .count-box {
+  margin-bottom: 40px;
+  padding: 34px 20px 22px;
+  background: linear-gradient(180deg, rgba(var(--neon-rgb), 0.1), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--neon-dim);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+.counts .count-box::before {
+  content: "Achievement unlocked";
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.counts .count-box i {
+  position: static;
+  transform: none;
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 28px;
+  color: var(--neon);
+  background: var(--neon-faint);
+  border-radius: 0;
+}
+
+.counts .count-box span {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  text-shadow: 0 0 14px rgba(var(--neon-rgb), 0.45);
+}
+
+.counts .count-box p {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/*--------------------------------------------------------------
+  Skills: XP bars
+--------------------------------------------------------------*/
+.skills .progress .skill {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  letter-spacing: 1.5px;
+}
+
+.skills .progress .skill .val {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--neon);
+}
+
+.skills .progress-bar-wrap {
+  position: relative;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 2px;
+}
+
+.skills .progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon), var(--neon-hi));
+  box-shadow: 0 0 10px rgba(var(--neon-rgb), 0.6);
+}
+
+/* segment lines so the bar reads like an XP / health bar */
+.skills .progress-bar-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), rgba(0, 0, 0, 0.85) calc(10% - 2px) 10%);
+}
+
+.skills .tool-chips {
+  margin-top: 10px;
+}
+
+.skills .tool-chips + .tool-chips {
+  margin-top: 22px;
+}
+
+.skills .tool-chips-ai li {
+  border-color: rgba(var(--gold-rgb), 0.5);
+  background: rgba(var(--gold-rgb), 0.08);
+}
+
+.skills .tool-chips h4 {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.skills .tool-chips ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills .tool-chips li {
+  padding: 6px 14px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: var(--neon-faint);
+  border: 1px solid var(--neon-dim);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+/*--------------------------------------------------------------
+  Interests: inventory slots
+--------------------------------------------------------------*/
+.interests .icon-box {
+  min-height: 64px;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--panel-2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.interests .icon-box:hover {
+  background: var(--neon-faint);
+  border-color: var(--neon);
+  color: var(--neon-hi);
+}
+
+/* The Sketching slot links to sketches.html */
+.interests .icon-box-link {
+  flex-direction: column;
+  gap: 2px;
+  color: #fff;
+  border-color: rgba(var(--neon-rgb), 0.5);
+}
+
+.interests .icon-box-link small {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--neon);
+}
+
+/*--------------------------------------------------------------
+  Resume: quest log
+--------------------------------------------------------------*/
+.resume .resume-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--neon);
+}
+
+.resume .resume-item {
+  border-left-color: var(--neon);
+}
+
+.resume .resume-item::before {
+  border-radius: 0;
+  transform: rotate(45deg);
+  border-color: var(--neon);
+  background: #000;
+  box-shadow: 0 0 8px var(--neon);
+}
+
+.resume .resume-item h4 {
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.resume .resume-item h5 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #000;
+  background: var(--neon);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+/*--------------------------------------------------------------
+  Services
+--------------------------------------------------------------*/
+.services .icon-box {
+  background: var(--panel-2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+.services .icon-box:hover {
+  background: var(--neon-faint);
+  border-color: var(--neon);
+}
+
+.services .icon-box h4 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/*--------------------------------------------------------------
+  Portfolio: level select
+--------------------------------------------------------------*/
+.portfolio #portfolio-flters li {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  padding: 9px 22px 10px;
+}
+
+.portfolio #portfolio-flters li:hover,
+.portfolio #portfolio-flters li.filter-active {
+  color: #000;
+  background: var(--neon);
+  border-color: var(--neon);
+}
+
+.portfolio .portfolio-wrap {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.portfolio .portfolio-wrap:hover {
+  transform: translateY(-4px);
+  border-color: var(--neon);
+  box-shadow: 0 0 0 1px var(--neon), 0 10px 30px rgba(var(--neon-rgb), 0.25);
+}
+
+.portfolio .portfolio-wrap::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.85));
+}
+
+.portfolio .portfolio-wrap .portfolio-info::before,
+.portfolio .portfolio-wrap .portfolio-info::after {
+  border-color: var(--neon);
+}
+
+.portfolio .portfolio-wrap .portfolio-info h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0 24px;
+}
+
+.portfolio .portfolio-wrap .portfolio-info p {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--neon-hi);
+  padding: 0 24px;
+}
+
+.portfolio .portfolio-wrap .portfolio-links {
+  margin-top: 10px;
+}
+
+.portfolio .portfolio-wrap .portfolio-links a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 24px;
+  margin: 0 4px;
+  background: rgba(var(--neon-rgb), 0.15);
+  border: 1px solid var(--neon);
+}
+
+.portfolio .portfolio-wrap .portfolio-links a:hover {
+  color: #000;
+  background: var(--neon);
+}
+
+/*--------------------------------------------------------------
+  Portfolio details page
+--------------------------------------------------------------*/
+.portfolio-details .portfolio-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.portfolio-details .portfolio-info {
+  border: 1px solid var(--neon-dim);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.portfolio-details .portfolio-info h3 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--neon);
+  border-bottom-color: var(--neon-dim);
+}
+
+.portfolio-details .swiper-pagination .swiper-pagination-bullet {
+  border-radius: 0;
+  transform: rotate(45deg);
+  border-color: var(--neon);
+}
+
+.portfolio-details .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: var(--neon);
+}
+
+/*--------------------------------------------------------------
+  Hero: typing caret, Enter hint, perspective grid floor
+--------------------------------------------------------------*/
+#role-typer.typing::after {
+  content: "_";
+  margin-left: 2px;
+  color: var(--neon);
+  animation: hud-blink 0.8s steps(2, start) infinite;
+}
+
+#header .press-hint {
+  display: inline-block;
+  margin-left: 16px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+#header .press-hint kbd {
+  padding: 2px 8px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--neon);
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--neon-dim);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+}
+
+#header .hero-grid {
+  position: fixed;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 38vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(var(--neon-rgb), 0.22) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(to right, rgba(var(--neon-rgb), 0.22) 1px, transparent 1px) 0 0 / 48px 100%;
+  transform: perspective(380px) rotateX(62deg);
+  transform-origin: bottom center;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 95%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 95%);
+  animation: grid-scroll 2.2s linear infinite;
+}
+
+#header.header-top .hero-grid,
+#header.header-top .press-hint {
+  display: none;
+}
+
+@keyframes grid-scroll {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 48px, 0 0; }
+}
+
+/*--------------------------------------------------------------
+  Section reveal: glitch-in title + panel power-on
+--------------------------------------------------------------*/
+section.section-show .section-title p {
+  animation: glitch-in 0.7s steps(1, end) both;
+}
+
+section.section-show > .container {
+  animation: panel-on 0.45s ease-out both;
+}
+
+@keyframes glitch-in {
+  0%   { opacity: 0; transform: translateX(-6px); text-shadow: 3px 0 #ff2d6f, -3px 0 #2de2ff; }
+  20%  { opacity: 1; transform: translateX(4px); clip-path: inset(0 0 55% 0); }
+  40%  { transform: translateX(-3px); clip-path: inset(40% 0 0 0); text-shadow: -3px 0 #ff2d6f, 3px 0 #2de2ff; }
+  60%  { transform: translateX(2px); clip-path: inset(0 0 20% 0); }
+  80%  { transform: none; clip-path: none; text-shadow: 1px 0 #ff2d6f, -1px 0 #2de2ff; }
+  100% { opacity: 1; transform: none; clip-path: none; text-shadow: none; }
+}
+
+@keyframes panel-on {
+  from { opacity: 0; transform: scaleY(0.96); filter: brightness(2); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/*--------------------------------------------------------------
+  "LIVE" badge on published games
+--------------------------------------------------------------*/
+.portfolio .portfolio-item.filter-published .portfolio-wrap::after {
+  content: "\25CF  Live on Google Play";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  padding: 4px 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--neon);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  box-shadow: 0 0 12px rgba(var(--neon-rgb), 0.6);
+  transition: opacity 0.2s;
+}
+
+.portfolio .portfolio-item.filter-published .portfolio-wrap:hover::after {
+  opacity: 0;
+}
+
+/*--------------------------------------------------------------
+  Boot screen
+--------------------------------------------------------------*/
+.gt-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #030605;
+  transition: opacity 0.4s ease;
+}
+
+.gt-boot.gt-boot-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gt-boot-inner {
+  width: min(600px, 86vw);
+  text-align: center;
+}
+
+.gt-boot-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6vw, 40px);
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(var(--neon-rgb), 0.55);
+}
+
+.gt-boot-sub {
+  margin: 4px 0 26px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+.gt-boot-bar {
+  height: 14px;
+  padding: 2px;
+  border: 1px solid var(--neon-dim);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.gt-boot-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon), var(--neon-hi));
+  box-shadow: 0 0 12px var(--neon);
+}
+
+.gt-boot-status {
+  margin-top: 12px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.gt-boot-status b {
+  color: var(--neon);
+}
+
+.gt-boot-skip {
+  margin-top: 22px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/*--------------------------------------------------------------
+  Achievement toasts
+--------------------------------------------------------------*/
+.gt-toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 56px;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.gt-toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 270px;
+  padding: 12px 18px 12px 14px;
+  background: rgba(5, 12, 9, 0.96);
+  border: 1px solid var(--neon);
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 0 22px rgba(var(--neon-rgb), 0.35);
+  font-family: var(--font-ui);
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.3s;
+}
+
+.gt-toast.show {
+  transform: none;
+  opacity: 1;
+}
+
+.gt-toast i {
+  font-size: 30px;
+  color: var(--gold);
+}
+
+.gt-toast small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.gt-toast b {
+  display: block;
+  font-size: 18px;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.gt-toast span {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+/*--------------------------------------------------------------
+  XP scroll bar + neon scrollbar
+--------------------------------------------------------------*/
+.gt-xp {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  z-index: 9998;
+  background: rgba(255, 255, 255, 0.06);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.gt-xp.on {
+  opacity: 1;
+}
+
+.gt-xp span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon), var(--gold));
+  box-shadow: 0 0 10px var(--neon);
+}
+
+html {
+  scrollbar-color: var(--neon) #050807;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050807;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon), var(--neon-deep));
+  border: 2px solid #050807;
+}
+
+/*--------------------------------------------------------------
+  Colour theme picker
+--------------------------------------------------------------*/
+.gt-theme {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 10002;
+  font-family: var(--font-ui);
+}
+
+.gt-theme-toggle {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #000;
+  background: var(--neon);
+  border: 0;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  box-shadow: 0 0 18px rgba(var(--neon-rgb), 0.55);
+}
+
+.gt-theme-panel {
+  position: absolute;
+  left: 0;
+  bottom: 56px;
+  width: 210px;
+  padding: 12px;
+  background: rgba(5, 8, 8, 0.97);
+  border: 1px solid var(--neon-dim);
+  box-shadow: 0 0 24px rgba(var(--neon-rgb), 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.gt-theme.open .gt-theme-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.gt-theme-title {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.gt-theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.gt-theme-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gt-theme-option[aria-pressed="true"] {
+  border-color: var(--neon);
+  background: var(--neon-faint);
+}
+
+.gt-theme-option .sw {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/*--------------------------------------------------------------
+  Animation + small screens
+--------------------------------------------------------------*/
+@keyframes hud-blink {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #header .hud-tag .dot,
+  #header .press-start .arrow,
+  #header .hero-grid,
+  section.section-show .section-title p,
+  section.section-show > .container {
+    animation: none;
+  }
+  .portfolio .portfolio-wrap:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  #header h1 {
+    font-size: 34px;
+  }
+  #header h2 {
+    font-size: 20px;
+  }
+  #header.header-top h1 {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+  #header .hud-stats .stat {
+    min-width: calc(50% - 5px);
+    flex: 1 1 calc(50% - 5px);
+  }
+  #header .hud-stats .stat b {
+    font-size: 17px;
+  }
+  .section-title p {
+    font-size: 24px;
+  }
+}
+
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
+  #header .press-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .gt-toasts {
+    left: 12px;
+    right: 12px;
+    bottom: 50px;
+  }
+  .gt-toast {
+    min-width: 0;
+  }
+}
